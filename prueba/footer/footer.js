@@ -9,10 +9,10 @@ document.addEventListener("DOMContentLoaded", () => {
             <!-- Columna 1: Marca y descripción -->
             <div>
               <a href="index.html#home" class="flex items-center mb-4">
-                <img src="https://via.placeholder.com/160x42/111315/88C24E?text=HUVYTAS" alt="Huvytas Footer" class="h-7 w-auto object-contain brightness-110"/>
+                <img src="/prueba/img/Logo_G_2.png" class="h-7 w-auto object-contain brightness-110"/>
               </a>
               <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
-                Conectamos grandes marcas con audiencias estratégicas en México y LATAM mediante tecnología, datos y múltiples canales digitales.
+                La mejor forma de conectar con la audiencia adecuada.
               </p>
             </div>
 
