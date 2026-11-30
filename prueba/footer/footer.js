@@ -31,8 +31,8 @@ document.addEventListener("DOMContentLoaded", () => {
             <div>
               <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-accent-green mb-4">Legales</h4>
               <ul class="space-y-2 text-sm text-gray-300">
-                <li><a href="/prueba/legales/política" class="hover:text-accent-green transition-colors">Política de privacidad</a></li>
-                <li><a href="/prueba/legales/términos" class="hover:text-accent-green transition-colors">Términos y condiciones</a></li>
+                <li><a href="/prueba/legales/politica" class="hover:text-accent-green transition-colors">Política de privacidad</a></li>
+                <li><a href="/prueba/legales/terminos" class="hover:text-accent-green transition-colors">Términos y condiciones</a></li>
                 <li><a href="/prueba/legales/cookies" class="hover:text-accent-green transition-colors">Política de cookies</a></li>
               </ul>
             </div>
