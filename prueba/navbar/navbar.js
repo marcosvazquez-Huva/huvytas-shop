@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="max-w-[1240px] w-full mx-auto px-6 flex items-center justify-between">
           
           <!-- Logo -->
-          <a href="index.html#home" class="flex items-center">
+          <a href="https://huvytas.shop/prueba" class="flex items-center">
             <img id="navbarLogo" src="/prueba/img/Logo_G_2.png" alt="Logo Huvytas Advertising" class="h-8 sm:h-9 w-auto object-contain transition-opacity duration-300 hover:opacity-90"/>
           </a>
 
