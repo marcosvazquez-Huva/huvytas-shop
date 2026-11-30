@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="grid grid-cols-1 md:grid-cols-4 gap-12 pb-16 border-b border-white/10">
             <!-- Columna 1: Marca y descripción -->
             <div>
-              <a href="index.html#home" class="flex items-center mb-4">
+              <a href="https://huvytas.shop/prueba" class="flex items-center mb-4">
                 <img src="/prueba/img/Logo_G_2.png" class="h-7 w-auto object-contain brightness-110"/>
               </a>
               <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
@@ -20,10 +20,10 @@ document.addEventListener("DOMContentLoaded", () => {
             <div>
               <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-accent-green mb-4">Navegación</h4>
               <ul class="space-y-2 text-sm text-gray-300">
-                <li><a href="index.html#brands" class="hover:text-accent-green transition-colors">Brands</a></li>
-                <li><a href="index.html#channels" class="hover:text-accent-green transition-colors">Channels</a></li>
-                <li><a href="index.html#about" class="hover:text-accent-green transition-colors">About</a></li>
-                <li><a href="contact.html" class="hover:text-accent-green transition-colors">Contacto</a></li>
+                <li><a href="/prueba/brands" class="hover:text-accent-green transition-colors">Brands</a></li>
+                <li><a href="/prueba/channels" class="hover:text-accent-green transition-colors">Channels</a></li>
+                <li><a href="/prueba/about" class="hover:text-accent-green transition-colors">About</a></li>
+                <li><a href="/prueba/contacto" class="hover:text-accent-green transition-colors">Contacto</a></li>
               </ul>
             </div>
 
@@ -31,9 +31,9 @@ document.addEventListener("DOMContentLoaded", () => {
             <div>
               <h4 class="font-heading font-bold text-xs uppercase tracking-wider text-accent-green mb-4">Legales</h4>
               <ul class="space-y-2 text-sm text-gray-300">
-                <li><a href="#privacidad" class="hover:text-accent-green transition-colors">Política de privacidad</a></li>
-                <li><a href="#terminos" class="hover:text-accent-green transition-colors">Términos y condiciones</a></li>
-                <li><a href="#cookies" class="hover:text-accent-green transition-colors">Política de cookies</a></li>
+                <li><a href="/prueba/legales/política" class="hover:text-accent-green transition-colors">Política de privacidad</a></li>
+                <li><a href="/prueba/legales/términos" class="hover:text-accent-green transition-colors">Términos y condiciones</a></li>
+                <li><a href="/prueba/legales/cookies" class="hover:text-accent-green transition-colors">Política de cookies</a></li>
               </ul>
             </div>
 
