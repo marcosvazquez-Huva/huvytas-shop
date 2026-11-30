@@ -13,14 +13,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
           <!-- Menú Central -->
           <nav class="hidden md:flex items-center gap-9">
-            <a href="index.html#brands" class="nav-link text-sm font-medium transition-colors" title="Persuadir a marcas para contratar nuestros servicios">Brands</a>
-            <a href="index.html#channels" class="nav-link text-sm font-medium transition-colors" title="Presentar nuestros canales y Media Kits">Channels</a>
-            <a href="index.html#about" class="nav-link text-sm font-medium transition-colors" title="Contar nuestra historia y evolución">About</a>
+            <a href="/prueba/brands" class="nav-link text-sm font-medium transition-colors" title="Persuadir a marcas para contratar nuestros servicios">Brands</a>
+            <a href="/prueba/channels" class="nav-link text-sm font-medium transition-colors" title="Presentar nuestros canales y Media Kits">Channels</a>
+            <a href="/prueba/about" class="nav-link text-sm font-medium transition-colors" title="Contar nuestra historia y evolución">About</a>
           </nav>
 
           <!-- Zona Derecha: Botón Contacto Desktop + Icono Hamburguesa Limpio (3 barras) -->
           <div class="flex items-center gap-4">
-            <a href="contact.html" class="hidden md:inline-flex btn-huvytas text-xs uppercase tracking-wider px-5 py-2.5 items-center justify-center shadow-sm" title="Formulario ejecutivo de contacto">
+            <a href="/prueba/contacto" class="hidden md:inline-flex btn-huvytas text-xs uppercase tracking-wider px-5 py-2.5 items-center justify-center shadow-sm" title="Formulario ejecutivo de contacto">
               <span>Contacto</span>
             </a>
 
@@ -37,11 +37,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <!-- Menú desplegable Móvil -->
         <div id="mobileMenu" class="md:hidden absolute top-20 left-0 right-0 bg-white/95 backdrop-blur-md border-b border-border-tech px-6 py-6 flex flex-col items-start gap-4 shadow-xl">
-          <a href="index.html#brands" onclick="toggleMobileNav()" class="text-base font-semibold text-ink-black hover:text-accent-green transition-colors">Brands</a>
-          <a href="index.html#channels" onclick="toggleMobileNav()" class="text-base font-semibold text-ink-black hover:text-accent-green transition-colors">Channels</a>
-          <a href="index.html#about" onclick="toggleMobileNav()" class="text-base font-semibold text-ink-black hover:text-accent-green transition-colors">About</a>
+          <a href="/prueba/brands" onclick="toggleMobileNav()" class="text-base font-semibold text-ink-black hover:text-accent-green transition-colors">Brands</a>
+          <a href="/prueba/channels" onclick="toggleMobileNav()" class="text-base font-semibold text-ink-black hover:text-accent-green transition-colors">Channels</a>
+          <a href="/prueba/about" onclick="toggleMobileNav()" class="text-base font-semibold text-ink-black hover:text-accent-green transition-colors">About</a>
           
-          <a href="contact.html" onclick="toggleMobileNav()" class="btn-huvytas text-base font-semibold px-5 py-2 mt-2 inline-flex items-center justify-center shadow-sm w-fit">
+          <a href="/prueba/contacto" onclick="toggleMobileNav()" class="btn-huvytas text-base font-semibold px-5 py-2 mt-2 inline-flex items-center justify-center shadow-sm w-fit">
             <span>Contacto</span>
           </a>
         </div>
