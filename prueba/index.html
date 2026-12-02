@@ -80,23 +80,32 @@
 
   <main id="home">
     <!-- ==========================================
-         HERO SECTION (Alineado estricto a la izquierda)
+         HERO SECTION (Con CTA Minimalista)
          ========================================== -->
     <section id="heroSection" class="relative min-h-[100vh] flex items-center bg-ink-black text-white overflow-hidden pt-20">
-      <div class="absolute inset-0 z-0 bg-cover bg-center opacity-40 scale-105" style="background-image: url('https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=1920&q=85');"></div>
+      <video 
+        autoplay 
+        loop 
+        muted 
+        playsinline 
+        class="absolute inset-0 z-0 w-full h-full object-cover opacity-50"
+      >
+        <source src="https://naocwugszijdzekzzwle.supabase.co/storage/v1/object/public/videos/huvytas-home-header.mp4" type="video/mp4">
+      </video>
       <div class="absolute inset-0 z-1 bg-gradient-to-r from-ink-black via-ink-black/85 to-transparent"></div>
 
       <div class="relative z-10 max-w-[1240px] w-full mx-auto px-6 py-20 flex flex-col items-start justify-center text-left">
         <h1 class="font-heading font-extrabold text-4xl sm:text-6xl lg:text-7xl text-accent-green tracking-tight leading-tight mb-3">
           Huvytas Advertising
         </h1>
-        <p class="font-body text-base sm:text-lg text-gray-200 max-w-xl font-normal mb-8">
+        <p class="font-body text-base sm:text-lg text-gray-200 max-w-xl font-normal mb-10">
           La mejor forma de conectar con la audiencia adecuada.
         </p>
         <div>
-          <a href="#seccion-1" class="btn-huvytas on-dark px-8 py-3.5 text-sm sm:text-base inline-flex items-center gap-3">
+          <!-- CTA Minimalista -->
+          <a href="#seccion-1" class="group inline-flex items-center gap-3 text-white hover:text-accent-green font-body font-medium text-base sm:text-lg py-2 px-1 transition-colors duration-300">
             <span>Comenzar ahora</span>
-            <span class="arrow-icon transition-transform font-bold text-lg">→</span>
+            <span class="transition-transform duration-300 group-hover:translate-x-2">→</span>
           </a>
         </div>
       </div>
