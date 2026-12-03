@@ -8,17 +8,17 @@ document.addEventListener("DOMContentLoaded", () => {
           
           <!-- Logo -->
           <a href="https://huvytas.shop/prueba" class="flex items-center">
-            <img id="navbarLogo" src="/prueba/img/Logo_G_2.png" alt="Logo Huvytas Advertising" class="h-8 sm:h-9 w-auto object-contain transition-opacity duration-300 hover:opacity-90"/>
+            <img id="navbarLogo" src="/prueba/img/Logo_G_2.png" alt="Logo Huvytas Advertising" alt="Logo Huvytas Advertising" class="h-8 sm:h-9 w-auto object-contain transition-opacity duration-300 hover:opacity-90"/>
           </a>
 
-          <!-- Menú Central -->
-          <nav class="hidden md:flex items-center gap-9">
-            <a href="/prueba/brands" class="nav-link text-sm font-medium transition-colors" title="Persuadir a marcas para contratar nuestros servicios">Brands</a>
-            <a href="/prueba/channels" class="nav-link text-sm font-medium transition-colors" title="Presentar nuestros canales y Media Kits">Channels</a>
-            <a href="/prueba/about" class="nav-link text-sm font-medium transition-colors" title="Contar nuestra historia y evolución">About</a>
+          <!-- Menú Central Desktop (Único elemento ampliado a text-base) -->
+          <nav class="hidden md:flex items-center gap-10">
+            <a href="/prueba/brands" class="nav-link text-base font-medium transition-colors" title="Persuadir a marcas para contratar nuestros servicios">Brands</a>
+            <a href="/prueba/channels" class="nav-link text-base font-medium transition-colors" title="Presentar nuestros canales y Media Kits">Channels</a>
+            <a href="/prueba/about" class="nav-link text-base font-medium transition-colors" title="Contar nuestra historia y evolución">About</a>
           </nav>
 
-          <!-- Zona Derecha: Botón Contacto Desktop + Icono Hamburguesa Limpio (3 barras) -->
+          <!-- Zona Derecha: Botón Contacto (conserva su tamaño original text-xs) + Icono Hamburguesa -->
           <div class="flex items-center gap-4">
             <a href="/prueba/contacto" class="hidden md:inline-flex btn-huvytas text-xs uppercase tracking-wider px-5 py-2.5 items-center justify-center shadow-sm" title="Formulario ejecutivo de contacto">
               <span>Contacto</span>
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         </div>
 
-        <!-- Menú desplegable Móvil -->
+        <!-- Menú desplegable Móvil (conserva su tamaño original text-base) -->
         <div id="mobileMenu" class="md:hidden absolute top-20 left-0 right-0 bg-white/95 backdrop-blur-md border-b border-border-tech px-6 py-6 flex flex-col items-start gap-4 shadow-xl">
           <a href="/prueba/brands" onclick="toggleMobileNav()" class="text-base font-semibold text-ink-black hover:text-accent-green transition-colors">Brands</a>
           <a href="/prueba/channels" onclick="toggleMobileNav()" class="text-base font-semibold text-ink-black hover:text-accent-green transition-colors">Channels</a>
