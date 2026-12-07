@@ -4,12 +4,13 @@ document.addEventListener("DOMContentLoaded", () => {
   if (footerContainer) {
     footerContainer.innerHTML = `
       <footer class="bg-ink-black text-white pt-20 pb-12 border-t border-gray-800">
-        <div class="max-w-[1240px] mx-auto px-6">
+        <div class="max-w-[1380px] mx-auto px-6 lg:px-10">
           <div class="grid grid-cols-1 md:grid-cols-4 gap-12 pb-16 border-b border-white/10">
             <!-- Columna 1: Marca y descripción -->
             <div>
+
               <a href="https://huvytas.shop/prueba" class="flex items-center mb-4">
-                <img src="/prueba/img/Logo_G_2.png" class="h-7 w-auto object-contain brightness-110"/>
+                <img src="/prueba/img/Logo_G_2.png" alt="Huvytas Footer" class="h-7 w-auto object-contain brightness-110"/>
               </a>
               <p class="text-gray-400 text-xs sm:text-sm leading-relaxed">
                 La mejor forma de conectar con la audiencia adecuada.
