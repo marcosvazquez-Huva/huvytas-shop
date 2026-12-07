@@ -115,42 +115,89 @@
     <!-- ==========================================
          SECCIÓN 1: A QUÉ NOS DEDICAMOS
          ========================================== -->
-    <section class="py-24 bg-bg-primary border-b border-border-tech" id="seccion-1">
-      <div class="max-w-[1240px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-        <div class="lg:col-span-7">
-          <span class="inline-flex items-center gap-2 bg-accent-hover text-ink-black font-heading font-bold text-xs uppercase px-3.5 py-1.5 rounded-full border border-accent-green/30 mb-6">
-            <span class="w-1.5 h-1.5 rounded-full bg-accent-green"></span> 01 · A qué nos dedicamos
-          </span>
-          <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-ink-black leading-snug mb-6">
-            Distribuimos y gestionamos <span class="highlight-editorial">múltiples canales digitales</span> conectando a grandes marcas con audiencias a través de un ecosistema tecnológico.
+   <section class="py-24 bg-bg-primary border-b border-border-tech overflow-hidden" id="seccion-1">
+      <div class="max-w-[1240px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Columna Izquierda: Texto Principal -->
+        <div class="lg:col-span-6">
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-ink-black leading-[1.18] tracking-tight mb-6">
+            Distribuimos y gestionamos múltiples canales digitales conectando a grandes marcas con audiencias a través de un ecosistema tecnológico.
           </h2>
-          <p class="text-slate-gray text-base sm:text-lg leading-relaxed mb-8">
+          <p class="text-slate-gray text-base sm:text-lg leading-relaxed">
             Centralizamos soluciones avanzadas de distribución publicitaria móvil, programática y mensajería enriquecida para garantizar que cada impresión se traduzca en engagement real y retorno tangible.
           </p>
         </div>
 
-        <!-- Tarjeta de Ecosistema Tecnológico -->
-        <div class="lg:col-span-5 bg-surface-elevated border border-border-tech rounded-3xl p-8 shadow-sm flex flex-col items-center justify-center relative overflow-hidden">
-          <div class="w-full flex justify-center gap-2 mb-4">
-            <span class="bg-bg-secondary text-ink-black text-xs font-bold px-3 py-1 rounded-full border border-border-tech">RCS Business</span>
-            <span class="bg-bg-secondary text-ink-black text-xs font-bold px-3 py-1 rounded-full border border-border-tech">Mobile Push</span>
-          </div>
-          <div class="w-48 bg-ink-black text-white rounded-[2rem] p-4 border-4 border-gray-800 shadow-xl my-2 text-center">
-            <div class="w-16 h-2 bg-black rounded-full mx-auto mb-4"></div>
-            <div class="bg-bg-primary text-ink-black rounded-xl p-4">
-              <span class="text-[10px] font-extrabold bg-accent-green text-ink-black px-2 py-0.5 rounded-full">CORE</span>
-              <h4 class="font-heading font-bold text-sm mt-2">Huvytas Hub</h4>
-              <p class="text-[11px] text-slate-gray mt-1">Data &amp; Audiencias</p>
+        <!-- Columna Derecha: Celular Central + Arco de 6 Canales -->
+        <div class="lg:col-span-6 flex items-center justify-center sm:justify-end">
+          <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-2 md:gap-4 w-full max-w-[540px] justify-center">
+            
+            <!-- Imagen del Celular -->
+            <div class="flex-shrink-0 flex justify-center">
+              <img 
+                src="/prueba/img/phone-section1-website-huva.png" 
+                alt="Ecosistema Huvytas Advertising" 
+                class="w-44 sm:w-52 md:w-60 h-auto object-contain drop-shadow-xl transition-transform duration-500 hover:scale-[1.02]"
+              />
+            </div>
+
+            <!-- Lista de 6 Iconos en Arco Semicircular (Desktop) / Grid (Móvil) -->
+            <div class="grid grid-cols-2 sm:flex sm:flex-col gap-4 sm:gap-3.5 w-full sm:w-auto">
+              
+              <!-- 1. DOOH (Desplazado a la izquierda para formar el arco superior) -->
+              <div class="flex items-center gap-3 sm:-ml-10 group">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-[0_6px_20px_rgba(17,19,21,0.08)] border border-border-tech/70 flex items-center justify-center p-2.5 flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
+                  <img src="/prueba/img/icon--section1-dooh.png" alt="DOOH" class="w-full h-full object-contain" />
+                </div>
+                <span class="font-body font-medium text-xs sm:text-sm text-ink-black whitespace-nowrap">DOOH</span>
+              </div>
+
+              <!-- 2. SMS MKT -->
+              <div class="flex items-center gap-3 sm:-ml-3 group">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-[0_6px_20px_rgba(17,19,21,0.08)] border border-border-tech/70 flex items-center justify-center p-2.5 flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
+                  <img src="/prueba/img/icon--section1-smsads.png" alt="SMS MKT" class="w-full h-full object-contain" />
+                </div>
+                <span class="font-body font-medium text-xs sm:text-sm text-ink-black whitespace-nowrap">SMS MKT</span>
+              </div>
+
+              <!-- 3. Mobil Ads (Punto más exterior del arco) -->
+              <div class="flex items-center gap-3 sm:ml-2 group">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-[0_6px_20px_rgba(17,19,21,0.08)] border border-border-tech/70 flex items-center justify-center p-2.5 flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
+                  <img src="/prueba/img/icon--section1-mobilmkt.png" alt="Mobil Ads" class="w-full h-full object-contain" />
+                </div>
+                <span class="font-body font-medium text-xs sm:text-sm text-ink-black whitespace-nowrap">Mobil Ads</span>
+              </div>
+
+              <!-- 4. Display Rewards (Punto más exterior del arco) -->
+              <div class="flex items-center gap-3 sm:ml-2 group">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-[0_6px_20px_rgba(17,19,21,0.08)] border border-border-tech/70 flex items-center justify-center p-2.5 flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
+                  <img src="/prueba/img/icon--section1-adrewards.png" alt="Display Rewards" class="w-full h-full object-contain" />
+                </div>
+                <span class="font-body font-medium text-xs sm:text-sm text-ink-black whitespace-nowrap">Display Rewards</span>
+              </div>
+
+              <!-- 5. TVC/AVOD -->
+              <div class="flex items-center gap-3 sm:-ml-3 group">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-[0_6px_20px_rgba(17,19,21,0.08)] border border-border-tech/70 flex items-center justify-center p-2.5 flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
+                  <img src="/prueba/img/icon--section1-tvc.png" alt="TVC/AVOD" class="w-full h-full object-contain" />
+                </div>
+                <span class="font-body font-medium text-xs sm:text-sm text-ink-black whitespace-nowrap">TVC/AVOD</span>
+              </div>
+
+              <!-- 6. Voice Ads (Desplazado a la izquierda para cerrar el arco inferior) -->
+              <div class="flex items-center gap-3 sm:-ml-10 group">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-[0_6px_20px_rgba(17,19,21,0.08)] border border-border-tech/70 flex items-center justify-center p-2.5 flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
+                  <img src="/prueba/img/icon--section1-voiceads.png" alt="Voice Ads" class="w-full h-full object-contain" />
+                </div>
+                <span class="font-body font-medium text-xs sm:text-sm text-ink-black whitespace-nowrap">Voice Ads</span>
+              </div>
+
             </div>
           </div>
-          <div class="w-full flex justify-center gap-2 mt-4">
-            <span class="bg-bg-secondary text-ink-black text-xs font-bold px-3 py-1 rounded-full border border-border-tech">AdTech</span>
-            <span class="bg-bg-secondary text-ink-black text-xs font-bold px-3 py-1 rounded-full border border-border-tech">MarTech</span>
-          </div>
         </div>
+
       </div>
     </section>
-
     <!-- ==========================================
          SECCIÓN 2: MOSTRAR VIDEO
          ========================================== -->
