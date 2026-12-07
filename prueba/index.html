@@ -25,7 +25,7 @@
             'bg-primary': '#FAFAFA',
             'bg-secondary': '#F2F4F2',
             'surface-elevated': '#FFFFFF',
-            'accent-green': '#88c232',
+            'accent-green': '#88C24E',
             'accent-hover': '#EBF5DF',
             'ink-black': '#111315',
             'slate-gray': '#525866',
@@ -80,7 +80,7 @@
 
   <main id="home">
     <!-- ==========================================
-         HERO SECTION (Con overlay más ligero para resaltar el video)
+         HERO SECTION
          ========================================== -->
     <section id="heroSection" class="relative min-h-[100vh] flex items-center bg-ink-black text-white overflow-hidden pt-20">
       <video 
@@ -88,14 +88,13 @@
         loop 
         muted 
         playsinline 
-        class="absolute inset-0 z-0 w-full h-full object-cover opacity-90"
+        class="absolute inset-0 z-0 w-full h-full object-cover opacity-75"
       >
         <source src="https://naocwugszijdzekzzwle.supabase.co/storage/v1/object/public/videos/huvytas-home-header.mp4" type="video/mp4">
       </video>
-      <!-- Overlay más transparente -->
-      <div class="absolute inset-0 z-1 bg-gradient-to-r from-ink-black/85 via-ink-black/30 to-transparent"></div>
+      <div class="absolute inset-0 z-1 bg-gradient-to-r from-ink-black/65 via-ink-black/35 to-transparent"></div>
 
-      <div class="relative z-10 max-w-[1240px] w-full mx-auto px-6 py-20 flex flex-col items-start justify-center text-left">
+      <div class="relative z-10 max-w-[1380px] w-full mx-auto px-6 lg:px-10 py-20 flex flex-col items-start justify-center text-left">
         <h1 class="font-heading font-extrabold text-4xl sm:text-6xl lg:text-7xl text-accent-green tracking-tight leading-tight mb-3 drop-shadow-sm">
           Huvytas Advertising
         </h1>
@@ -103,7 +102,6 @@
           La mejor forma de conectar con la audiencia adecuada.
         </p>
         <div>
-          <!-- CTA Minimalista -->
           <a href="#seccion-1" class="group inline-flex flex-col items-start text-white hover:text-accent-green font-body font-medium text-base sm:text-lg py-1 transition-colors duration-300 drop-shadow-sm">
             <span>Comenzar ahora</span>
             <span class="w-full h-[1.5px] bg-white/70 group-hover:bg-accent-green transition-colors duration-300 mt-1.5"></span>
@@ -113,22 +111,23 @@
     </section>
 
     <!-- ==========================================
-         SECCIÓN 1: A QUÉ NOS DEDICAMOS
+         SECCIÓN 1: A QUÉ NOS DEDICAMOS (Celular + Iconos PNG ampliados)
          ========================================== -->
-   <section class="py-24 bg-bg-primary border-b border-border-tech overflow-hidden" id="seccion-1">
-      <div class="max-w-[1240px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+    <section class="py-24 bg-bg-primary border-b border-border-tech overflow-hidden" id="seccion-1">
+      <div class="max-w-[1380px] mx-auto px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         
         <!-- Columna Izquierda: Texto Principal -->
-        <div class="lg:col-span-6">
+        <div class="lg:col-span-5">
           <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-ink-black leading-[1.18] tracking-tight mb-6">
             Distribuimos y gestionamos múltiples canales digitales conectando a grandes marcas con audiencias a través de un ecosistema tecnológico.
           </h2>
-        </div>
+          </div>
 
+        <!-- Columna Derecha: Celular Central Grande + Arco de 6 Iconos PNG -->
         <div class="lg:col-span-7 flex items-center justify-center lg:justify-end">
-          <div class="flex flex-col sm:flex-row items-center gap-8 sm:gap-4 md:gap-6 w-full max-w-[640px] justify-center">
+          <div class="flex flex-col sm:flex-row items-center gap-8 sm:gap-4 md:gap-6 w-full max-w-[660px] justify-center">
             
-            <!-- Imagen del Celular (Ampliada) -->
+            <!-- Imagen del Celular -->
             <div class="flex-shrink-0 flex justify-center">
               <img 
                 src="/prueba/img/phone-section1-website-huva.png" 
@@ -137,7 +136,7 @@
               />
             </div>
 
-            <!-- Lista de 6 Iconos PNG directos (Sin contenedor blanco extra y ampliados) -->
+            <!-- Lista de 6 Iconos PNG directos -->
             <div class="grid grid-cols-2 sm:flex sm:flex-col gap-4 sm:gap-3.5 w-full sm:w-auto">
               
               <!-- 1. DOOH -->
@@ -180,11 +179,11 @@
                 <span class="font-body font-semibold text-sm sm:text-base text-ink-black whitespace-nowrap">Display Rewards</span>
               </div>
 
-              <!-- 5. TVD/AVOD -->
+              <!-- 5. TVC/AVOD -->
               <div class="flex items-center gap-3.5 sm:-ml-4 group">
                 <img 
                   src="/prueba/img/icon--section1-tvc.png" 
-                  alt="TVD/AVOD" 
+                  alt="TVC/AVOD" 
                   class="w-16 h-16 sm:w-[72px] sm:h-[72px] object-contain flex-shrink-0 transition-transform duration-300 group-hover:scale-110" 
                 />
                 <span class="font-body font-semibold text-sm sm:text-base text-ink-black whitespace-nowrap">TVD/AVOD</span>
@@ -206,11 +205,12 @@
 
       </div>
     </section>
+
     <!-- ==========================================
          SECCIÓN 2: MOSTRAR VIDEO
          ========================================== -->
     <section class="py-24 bg-bg-secondary border-b border-border-tech" id="brands">
-      <div class="max-w-[1240px] mx-auto px-6">
+      <div class="max-w-[1380px] mx-auto px-6 lg:px-10">
         <div class="text-center max-w-3xl mx-auto mb-14">
           <span class="inline-flex items-center gap-2 bg-accent-hover text-ink-black font-heading font-bold text-xs uppercase px-3.5 py-1.5 rounded-full border border-accent-green/30 mb-4">
             <span class="w-1.5 h-1.5 rounded-full bg-accent-green"></span> 02 · Nuestro Alcance
@@ -253,7 +253,7 @@
          SECCIÓN 3: CÓMO TRABAJAMOS
          ========================================== -->
     <section class="py-24 bg-bg-primary border-b border-border-tech" id="about">
-      <div class="max-w-[1240px] mx-auto px-6">
+      <div class="max-w-[1380px] mx-auto px-6 lg:px-10">
         <div class="bg-surface-elevated border border-border-tech border-l-8 border-l-accent-green rounded-2xl p-8 sm:p-14 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-8">
             <span class="text-xs uppercase font-heading font-bold text-slate-gray tracking-wider mb-2 block">03 · Metodología Colaborativa</span>
@@ -287,7 +287,7 @@
          SECCIÓN 4: CÓMO BENEFICIAMOS (3 RECUADROS)
          ========================================== -->
     <section class="py-24 bg-bg-secondary border-b border-border-tech">
-      <div class="max-w-[1240px] mx-auto px-6">
+      <div class="max-w-[1380px] mx-auto px-6 lg:px-10">
         <div class="mb-14">
           <span class="inline-flex items-center gap-2 bg-accent-hover text-ink-black font-heading font-bold text-xs uppercase px-3.5 py-1.5 rounded-full border border-accent-green/30 mb-4">
             <span class="w-1.5 h-1.5 rounded-full bg-accent-green"></span> 04 · Ventajas Clave
@@ -344,7 +344,7 @@
          SECCIÓN 5: CTA 1 - CANALES
          ========================================== -->
     <section class="py-24 bg-bg-primary border-b border-border-tech" id="channels">
-      <div class="max-w-[1040px] mx-auto px-6 text-center">
+      <div class="max-w-[1160px] mx-auto px-6 lg:px-10 text-center">
         <span class="inline-flex items-center gap-2 bg-accent-hover text-ink-black font-heading font-bold text-xs uppercase px-3.5 py-1.5 rounded-full border border-accent-green/30 mb-6">
           <span class="w-1.5 h-1.5 rounded-full bg-accent-green"></span> 05 · Ecosistema Integral
         </span>
@@ -369,7 +369,7 @@
          SECCIÓN 6: CARRUSEL DE PARTNERS (10 Logos)
          ========================================== -->
     <section class="py-16 bg-bg-secondary border-b border-border-tech overflow-hidden">
-      <div class="max-w-[1240px] mx-auto px-6 mb-8 flex justify-between items-center">
+      <div class="max-w-[1380px] mx-auto px-6 lg:px-10 mb-8 flex justify-between items-center">
         <h2 class="font-heading font-extrabold text-lg text-ink-black">Nuestros Partners</h2>
         <span class="text-xs text-slate-gray">Ecosistema verificado</span>
       </div>
@@ -406,7 +406,7 @@
          SECCIÓN 7: CTA 2 - MEET & MEDIA KIT
          ========================================== -->
     <section class="py-24 bg-bg-primary" id="contacto">
-      <div class="max-w-[1240px] mx-auto px-6">
+      <div class="max-w-[1380px] mx-auto px-6 lg:px-10">
         <div class="bg-ink-black text-white rounded-3xl p-8 sm:p-14 border border-gray-800 flex flex-col lg:flex-row items-center justify-between gap-10 shadow-xl">
           <div class="max-w-2xl">
             <span class="text-accent-green text-xs font-bold uppercase tracking-wider block mb-3">07 · Media Kit &amp; Sesión Ejecutiva</span>
