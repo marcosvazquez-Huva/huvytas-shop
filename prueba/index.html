@@ -125,68 +125,79 @@
           </h2>
         </div>
 
-        <!-- Columna Derecha: Celular Central + Arco de 6 Canales -->
-        <div class="lg:col-span-6 flex items-center justify-center sm:justify-end">
-          <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-2 md:gap-4 w-full max-w-[540px] justify-center">
+        <div class="lg:col-span-7 flex items-center justify-center lg:justify-end">
+          <div class="flex flex-col sm:flex-row items-center gap-8 sm:gap-4 md:gap-6 w-full max-w-[640px] justify-center">
             
-            <!-- Imagen del Celular -->
+            <!-- Imagen del Celular (Ampliada) -->
             <div class="flex-shrink-0 flex justify-center">
               <img 
                 src="/prueba/img/phone-section1-website-huva.png" 
                 alt="Ecosistema Huvytas Advertising" 
-                class="w-44 sm:w-52 md:w-60 h-auto object-contain drop-shadow-xl transition-transform duration-500 hover:scale-[1.02]"
+                class="w-56 sm:w-64 md:w-72 lg:w-80 h-auto object-contain drop-shadow-xl transition-transform duration-500 hover:scale-[1.02]"
               />
             </div>
 
-            <!-- Lista de 6 Iconos en Arco Semicircular (Desktop) / Grid (Móvil) -->
+            <!-- Lista de 6 Iconos PNG directos (Sin contenedor blanco extra y ampliados) -->
             <div class="grid grid-cols-2 sm:flex sm:flex-col gap-4 sm:gap-3.5 w-full sm:w-auto">
               
-              <!-- 1. DOOH (Desplazado a la izquierda para formar el arco superior) -->
-              <div class="flex items-center gap-3 sm:-ml-10 group">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-[0_6px_20px_rgba(17,19,21,0.08)] border border-border-tech/70 flex items-center justify-center p-2.5 flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
-                  <img src="/prueba/img/icon--section1-dooh.png" alt="DOOH" class="w-full h-full object-contain" />
-                </div>
-                <span class="font-body font-medium text-xs sm:text-sm text-ink-black whitespace-nowrap">DOOH</span>
+              <!-- 1. DOOH -->
+              <div class="flex items-center gap-3.5 sm:-ml-12 group">
+                <img 
+                  src="/prueba/img/icon--section1-dooh.png" 
+                  alt="DOOH" 
+                  class="w-16 h-16 sm:w-[72px] sm:h-[72px] object-contain flex-shrink-0 transition-transform duration-300 group-hover:scale-110" 
+                />
+                <span class="font-body font-semibold text-sm sm:text-base text-ink-black whitespace-nowrap">DOOH</span>
               </div>
 
               <!-- 2. SMS MKT -->
-              <div class="flex items-center gap-3 sm:-ml-3 group">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-[0_6px_20px_rgba(17,19,21,0.08)] border border-border-tech/70 flex items-center justify-center p-2.5 flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
-                  <img src="/prueba/img/icon--section1-smsads.png" alt="SMS MKT" class="w-full h-full object-contain" />
-                </div>
-                <span class="font-body font-medium text-xs sm:text-sm text-ink-black whitespace-nowrap">SMS MKT</span>
+              <div class="flex items-center gap-3.5 sm:-ml-4 group">
+                <img 
+                  src="/prueba/img/icon--section1-smsads.png" 
+                  alt="SMS MKT" 
+                  class="w-16 h-16 sm:w-[72px] sm:h-[72px] object-contain flex-shrink-0 transition-transform duration-300 group-hover:scale-110" 
+                />
+                <span class="font-body font-semibold text-sm sm:text-base text-ink-black whitespace-nowrap">SMS MKT</span>
               </div>
 
-              <!-- 3. Mobil Ads (Punto más exterior del arco) -->
-              <div class="flex items-center gap-3 sm:ml-2 group">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-[0_6px_20px_rgba(17,19,21,0.08)] border border-border-tech/70 flex items-center justify-center p-2.5 flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
-                  <img src="/prueba/img/icon--section1-mobilmkt.png" alt="Mobil Ads" class="w-full h-full object-contain" />
-                </div>
-                <span class="font-body font-medium text-xs sm:text-sm text-ink-black whitespace-nowrap">Mobil Ads</span>
+              <!-- 3. Mobil Ads -->
+              <div class="flex items-center gap-3.5 sm:ml-2 group">
+                <img 
+                  src="/prueba/img/icon--section1-mobilmkt.png" 
+                  alt="Mobil Ads" 
+                  class="w-16 h-16 sm:w-[72px] sm:h-[72px] object-contain flex-shrink-0 transition-transform duration-300 group-hover:scale-110" 
+                />
+                <span class="font-body font-semibold text-sm sm:text-base text-ink-black whitespace-nowrap">Mobil Ads</span>
               </div>
 
-              <!-- 4. Display Rewards (Punto más exterior del arco) -->
-              <div class="flex items-center gap-3 sm:ml-2 group">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-[0_6px_20px_rgba(17,19,21,0.08)] border border-border-tech/70 flex items-center justify-center p-2.5 flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
-                  <img src="/prueba/img/icon--section1-adrewards.png" alt="Display Rewards" class="w-full h-full object-contain" />
-                </div>
-                <span class="font-body font-medium text-xs sm:text-sm text-ink-black whitespace-nowrap">Display Rewards</span>
+              <!-- 4. Display Rewards -->
+              <div class="flex items-center gap-3.5 sm:ml-2 group">
+                <img 
+                  src="/prueba/img/icon--section1-adrewards.png" 
+                  alt="Display Rewards" 
+                  class="w-16 h-16 sm:w-[72px] sm:h-[72px] object-contain flex-shrink-0 transition-transform duration-300 group-hover:scale-110" 
+                />
+                <span class="font-body font-semibold text-sm sm:text-base text-ink-black whitespace-nowrap">Display Rewards</span>
               </div>
 
-              <!-- 5. TVC/AVOD -->
-              <div class="flex items-center gap-3 sm:-ml-3 group">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-[0_6px_20px_rgba(17,19,21,0.08)] border border-border-tech/70 flex items-center justify-center p-2.5 flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
-                  <img src="/prueba/img/icon--section1-tvc.png" alt="TVC/AVOD" class="w-full h-full object-contain" />
-                </div>
-                <span class="font-body font-medium text-xs sm:text-sm text-ink-black whitespace-nowrap">TVC/AVOD</span>
+              <!-- 5. TVD/AVOD -->
+              <div class="flex items-center gap-3.5 sm:-ml-4 group">
+                <img 
+                  src="/prueba/img/icon--section1-tvc.png" 
+                  alt="TVD/AVOD" 
+                  class="w-16 h-16 sm:w-[72px] sm:h-[72px] object-contain flex-shrink-0 transition-transform duration-300 group-hover:scale-110" 
+                />
+                <span class="font-body font-semibold text-sm sm:text-base text-ink-black whitespace-nowrap">TVD/AVOD</span>
               </div>
 
-              <!-- 6. Voice Ads (Desplazado a la izquierda para cerrar el arco inferior) -->
-              <div class="flex items-center gap-3 sm:-ml-10 group">
-                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white shadow-[0_6px_20px_rgba(17,19,21,0.08)] border border-border-tech/70 flex items-center justify-center p-2.5 flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
-                  <img src="/prueba/img/icon--section1-voiceads.png" alt="Voice Ads" class="w-full h-full object-contain" />
-                </div>
-                <span class="font-body font-medium text-xs sm:text-sm text-ink-black whitespace-nowrap">Voice Ads</span>
+              <!-- 6. Voice Ads -->
+              <div class="flex items-center gap-3.5 sm:-ml-12 group">
+                <img 
+                  src="/prueba/img/icon--section1-voiceads.png" 
+                  alt="Voice Ads" 
+                  class="w-16 h-16 sm:w-[72px] sm:h-[72px] object-contain flex-shrink-0 transition-transform duration-300 group-hover:scale-110" 
+                />
+                <span class="font-body font-semibold text-sm sm:text-base text-ink-black whitespace-nowrap">Voice Ads</span>
               </div>
 
             </div>
