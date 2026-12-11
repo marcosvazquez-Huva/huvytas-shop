@@ -399,7 +399,7 @@
             webkit-playsinline
             class="w-full h-full object-cover cursor-pointer"
           >
-            Tu navegador no soporta la reproducción de video HTML5.
+            Tu navegador no soporta la reproducción de video.
           </video>
 
           <!-- Overlay Central Clickeable en toda su área para despausar/reproducir -->
@@ -957,7 +957,7 @@
           }
         } else {
           isUserPaused = true;
-          centerHint.textContent = "Continuar video";
+          centerHint.textContent = "";
           video.pause();
         }
         updatePlayStateUI();
