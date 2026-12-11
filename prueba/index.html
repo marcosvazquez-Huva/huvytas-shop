@@ -375,10 +375,11 @@
       </div>
     </section>
     <!-- ==========================================
-         SECCIÓN 2: VIDEO DE ALCANCE (Solo video + controles minimalistas)
+         SECCIÓN 2: VIDEO DE ALCANCE (Solo video ampliado horizontalmente)
          ========================================== -->
-    <section class="py-24 bg-bg-secondary border-b border-border-tech" id="brands">
-      <div class="max-w-[1380px] mx-auto px-6 lg:px-10">
+    <section class="py-20 sm:py-24 bg-bg-secondary border-b border-border-tech" id="brands">
+      <!-- Contenedor más amplio (1620px) exclusivamente para que el video luzca en gran formato -->
+      <div class="max-w-[1620px] mx-auto px-3 sm:px-6 lg:px-8">
 
         <!-- Contenedor del Reproductor Minimalista -->
         <div 
@@ -386,7 +387,7 @@
           tabindex="0" 
           role="region" 
           aria-label="Video corporativo de Huvytas Advertising"
-          class="hv-player-wrapper group relative w-full rounded-3xl overflow-hidden border border-border-tech shadow-2xl aspect-video bg-ink-black focus:outline-none focus:ring-2 focus:ring-accent-green"
+          class="hv-player-wrapper group relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-border-tech shadow-2xl aspect-video bg-ink-black focus:outline-none focus:ring-2 focus:ring-accent-green"
         >
           <!-- Elemento Video con Lazy Loading (preload="none", sin src inicial) -->
           <video
@@ -399,32 +400,30 @@
             webkit-playsinline
             class="w-full h-full object-cover cursor-pointer"
           >
-            <!-- Pista opcional de subtítulos WebVTT -->
-            <track kind="captions" src="/prueba/subtitles/huvytas-es.vtt" srclang="es" label="Español" default />
             Tu navegador no soporta la reproducción de video HTML5.
           </video>
 
-          <!-- Botón Central de Reproducción Manual (Visible si autoplay está bloqueado, con prefers-reduced-motion o al finalizar) -->
+          <!-- Overlay Central Clickeable en toda su área para despausar/reproducir -->
           <div 
             id="hvCenterOverlay" 
-            class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-ink-black/45 backdrop-blur-[2px] transition-opacity duration-300"
+            class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-ink-black/45 backdrop-blur-[2px] cursor-pointer transition-opacity duration-300"
           >
             <button
               id="hvCenterPlayBtn"
               type="button"
               aria-label="Reproducir video"
-              class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-accent-green text-ink-black flex items-center justify-center shadow-2xl hover:bg-ink-black hover:text-accent-green border-2 border-accent-green transition-all duration-300 transform hover:scale-105 focus:outline-none"
+              class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-accent-green text-ink-black flex items-center justify-center shadow-2xl group-hover:bg-ink-black group-hover:text-accent-green border-2 border-accent-green transition-all duration-300 transform group-hover:scale-105 focus:outline-none pointer-events-none"
             >
               <svg class="w-7 h-7 sm:w-8 sm:h-8 ml-1" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z"/>
               </svg>
             </button>
-            <span id="hvCenterHint" class="mt-3 text-xs font-heading font-semibold tracking-wider uppercase text-white/90 bg-ink-black/70 px-3.5 py-1 rounded-full">
-             
+            <span id="hvCenterHint" class="mt-3 text-xs font-heading font-semibold tracking-wider uppercase text-white/90 bg-ink-black/70 px-3.5 py-1 rounded-full pointer-events-none">
+              
             </span>
           </div>
 
-          <!-- Indicador discreto de sonido desactivado en esquina superior derecha durante reproducción automática -->
+          <!-- Indicador discreto de sonido desactivado en esquina superior derecha -->
           <button
             id="hvUnmuteBadge"
             type="button"
@@ -438,7 +437,7 @@
             <span>Activar sonido</span>
           </button>
 
-          <!-- Barra Inferior de Controles Personalizados Minimalistas -->
+          <!-- Barra Inferior de Controles Personalizados Minimalistas (Sin CC) -->
           <div class="hv-controls-overlay absolute bottom-0 inset-x-0 z-20 bg-gradient-to-t from-ink-black/95 via-ink-black/75 to-transparent pt-10 pb-4 px-4 sm:px-6 flex flex-col gap-2.5">
             
             <!-- Barra de Progreso Interactiva (Adelantar y Retroceder) -->
@@ -452,9 +451,7 @@
               aria-valuenow="0"
               class="group/progress relative w-full h-1.5 hover:h-2.5 bg-white/25 rounded-full cursor-pointer transition-all duration-150 flex items-center"
             >
-              <!-- Buffer cargado -->
               <div id="hvBufferedBar" class="absolute left-0 top-0 bottom-0 bg-white/30 rounded-full pointer-events-none" style="width: 0%;"></div>
-              <!-- Progreso reproducido -->
               <div id="hvPlayedBar" class="relative h-full bg-accent-green rounded-full pointer-events-none" style="width: 0%;">
                 <span class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-3.5 h-3.5 rounded-full bg-accent-green shadow opacity-0 group-hover/progress:opacity-100 transition-opacity"></span>
               </div>
@@ -519,18 +516,8 @@
                 </div>
               </div>
 
-              <!-- Controles Derechos: Subtítulos (si existen) + Pantalla Completa -->
+              <!-- Controles Derechos: Pantalla Completa -->
               <div class="flex items-center gap-3">
-                <button
-                  id="hvCaptionsBtn"
-                  type="button"
-                  aria-label="Alternar subtítulos"
-                  title="Subtítulos"
-                  class="hidden text-xs font-heading font-bold px-2 py-0.5 rounded border border-white/30 text-gray-300 hover:border-accent-green hover:text-accent-green transition-colors"
-                >
-                  CC
-                </button>
-
                 <button 
                   id="hvFullscreenBtn" 
                   type="button" 
@@ -829,7 +816,6 @@
 
       // Elementos de UI
       const centerOverlay = document.getElementById("hvCenterOverlay");
-      const centerPlayBtn = document.getElementById("hvCenterPlayBtn");
       const centerHint = document.getElementById("hvCenterHint");
       const unmuteBadge = document.getElementById("hvUnmuteBadge");
 
@@ -848,7 +834,6 @@
       const currentTimeEl = document.getElementById("hvCurrentTime");
       const durationEl = document.getElementById("hvDuration");
 
-      const captionsBtn = document.getElementById("hvCaptionsBtn");
       const fullscreenBtn = document.getElementById("hvFullscreenBtn");
       const iconExpand = document.getElementById("hvIconExpand");
       const iconCompress = document.getElementById("hvIconCompress");
@@ -941,18 +926,17 @@
         }
       }
 
-      // Intentar reproducción automática segura (maneja bloqueo de navegadores)
+      // Intentar reproducción automática segura
       async function attemptAutoplay() {
         if (prefersReducedMotion || isUserPaused || hasEnded || document.hidden) return;
         loadVideoSourceOnce();
-        video.muted = true; // Siempre inicia sin sonido en autoplay
+        video.muted = true;
         updateAudioUI();
 
         try {
           await video.play();
           updatePlayStateUI();
         } catch (err) {
-          // Navegador bloqueó autoplay: mostrar botón manual claro
           centerHint.textContent = "Toca para reproducir";
           updatePlayStateUI();
         }
@@ -973,7 +957,8 @@
             console.warn("No se pudo iniciar el video:", e);
           }
         } else {
-          isUserPaused = true; // Respeta la decisión manual del usuario
+          isUserPaused = true;
+          centerHint.textContent = "Continuar video";
           video.pause();
         }
         updatePlayStateUI();
@@ -991,7 +976,7 @@
 
       preloadObserver.observe(container);
 
-      // 3. Observer de Visibilidad (>= 60% visible): reproduce o pausa automáticamente
+      // 3. Observer de Visibilidad (>= 60% visible)
       const playbackObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           isInViewport60 = entry.isIntersecting && entry.intersectionRatio >= 0.6;
@@ -1000,7 +985,6 @@
               attemptAutoplay();
             }
           } else {
-            // Al salir del área visible, pausa automáticamente conservando el segundo actual
             if (!video.paused) {
               video.pause();
               updatePlayStateUI();
@@ -1011,7 +995,7 @@
 
       playbackObserver.observe(container);
 
-      // 4. Pausar si el usuario cambia de pestaña o minimiza el navegador
+      // 4. Pausar si el usuario cambia de pestaña
       document.addEventListener("visibilitychange", () => {
         if (document.hidden && !video.paused) {
           video.pause();
@@ -1024,10 +1008,6 @@
       // Eventos del elemento <video>
       video.addEventListener("loadedmetadata", () => {
         durationEl.textContent = formatTime(video.duration);
-        // Habilitar botón CC si hay pista de subtítulos cargada
-        if (video.textTracks && video.textTracks.length > 0) {
-          captionsBtn.classList.remove("hidden");
-        }
       });
 
       video.addEventListener("timeupdate", () => {
@@ -1048,7 +1028,7 @@
       });
 
       video.addEventListener("ended", () => {
-        hasEnded = true; // Evita que vuelva a reproducirse automáticamente
+        hasEnded = true;
         centerHint.textContent = "Volver a ver";
         updatePlayStateUI();
       });
@@ -1056,12 +1036,12 @@
       video.addEventListener("play", updatePlayStateUI);
       video.addEventListener("pause", updatePlayStateUI);
 
-      // Controles táctiles y clic
-      centerPlayBtn.addEventListener("click", toggleManualPlay);
+      // Clic en cualquier parte de la pantalla del video o su overlay para pausar / despausar
+      centerOverlay.addEventListener("click", toggleManualPlay);
       playPauseBtn.addEventListener("click", toggleManualPlay);
       video.addEventListener("click", toggleManualPlay);
 
-      // Activar sonido desde el badge superior o botón de volumen
+      // Activar sonido
       function toggleMute() {
         if (video.muted || video.volume === 0) {
           video.muted = false;
@@ -1090,7 +1070,7 @@
         });
       }
 
-      // Barra de progreso (clic / toque para adelantar o retroceder)
+      // Barra de progreso
       function scrubToPosition(clientX) {
         if (!video.duration) return;
         const rect = progressBar.getBoundingClientRect();
@@ -1104,26 +1084,13 @@
         if (e.touches.length > 0) scrubToPosition(e.touches[0].clientX);
       }, { passive: true });
 
-      // Alternar subtítulos
-      captionsBtn.addEventListener("click", () => {
-        const track = video.textTracks[0];
-        if (!track) return;
-        if (track.mode === "showing") {
-          track.mode = "hidden";
-          captionsBtn.classList.remove("border-accent-green", "text-accent-green");
-        } else {
-          track.mode = "showing";
-          captionsBtn.classList.add("border-accent-green", "text-accent-green");
-        }
-      });
-
-      // Pantalla completa (compatible con desktop y móviles)
+      // Pantalla completa
       fullscreenBtn.addEventListener("click", () => {
         if (!document.fullscreenElement && !document.webkitFullscreenElement) {
           if (container.requestFullscreen) {
             container.requestFullscreen();
           } else if (video.webkitEnterFullscreen) {
-            video.webkitEnterFullscreen(); // Fallback iOS Safari
+            video.webkitEnterFullscreen();
           }
         } else {
           if (document.exitFullscreen) {
@@ -1149,7 +1116,7 @@
         }, 3000);
       }, { passive: true });
 
-      // Accesibilidad mediante teclado (Espacio, M, F, Flechas izquierda/derecha)
+      // Accesibilidad mediante teclado
       container.addEventListener("keydown", (e) => {
         if (["Space", "ArrowLeft", "ArrowRight", "KeyM", "KeyF"].includes(e.code)) {
           e.preventDefault();
