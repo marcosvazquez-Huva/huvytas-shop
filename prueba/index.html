@@ -374,12 +374,11 @@
 
       </div>
     </section>
-    <!-- ==========================================
-         SECCIÓN 2: VIDEO DE ALCANCE (Solo video ampliado horizontalmente)
+   <!-- ==========================================
+         SECCIÓN 2: VIDEO DE ALCANCE (Tamaño estándar alineado a la página)
          ========================================== -->
-    <section class="py-20 sm:py-24 bg-bg-secondary border-b border-border-tech" id="brands">
-      <!-- Contenedor más amplio (1620px) exclusivamente para que el video luzca en gran formato -->
-      <div class="max-w-[1620px] mx-auto px-3 sm:px-6 lg:px-8">
+    <section class="py-24 bg-bg-secondary border-b border-border-tech" id="brands">
+      <div class="max-w-[1380px] mx-auto px-6 lg:px-10">
 
         <!-- Contenedor del Reproductor Minimalista -->
         <div 
@@ -387,7 +386,7 @@
           tabindex="0" 
           role="region" 
           aria-label="Video corporativo de Huvytas Advertising"
-          class="hv-player-wrapper group relative w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-border-tech shadow-2xl aspect-video bg-ink-black focus:outline-none focus:ring-2 focus:ring-accent-green"
+          class="hv-player-wrapper group relative w-full rounded-3xl overflow-hidden border border-border-tech shadow-2xl aspect-video bg-ink-black focus:outline-none focus:ring-2 focus:ring-accent-green"
         >
           <!-- Elemento Video con Lazy Loading (preload="none", sin src inicial) -->
           <video
@@ -419,7 +418,7 @@
               </svg>
             </button>
             <span id="hvCenterHint" class="mt-3 text-xs font-heading font-semibold tracking-wider uppercase text-white/90 bg-ink-black/70 px-3.5 py-1 rounded-full pointer-events-none">
-              
+              Reproducir video
             </span>
           </div>
 
@@ -437,7 +436,7 @@
             <span>Activar sonido</span>
           </button>
 
-          <!-- Barra Inferior de Controles Personalizados Minimalistas (Sin CC) -->
+          <!-- Barra Inferior de Controles Personalizados Minimalistas -->
           <div class="hv-controls-overlay absolute bottom-0 inset-x-0 z-20 bg-gradient-to-t from-ink-black/95 via-ink-black/75 to-transparent pt-10 pb-4 px-4 sm:px-6 flex flex-col gap-2.5">
             
             <!-- Barra de Progreso Interactiva (Adelantar y Retroceder) -->
