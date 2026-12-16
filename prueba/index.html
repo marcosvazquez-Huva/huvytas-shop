@@ -231,6 +231,61 @@
         mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 100%);
       }
     }
+    /* ==========================================
+       ANIMACIONES SECCIÓN 3: ENTRADA AL HACER SCROLL
+       ========================================== */
+    .sec3-card-reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+
+    .sec3-title-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 180ms,
+                  transform 1s cubic-bezier(0.16, 1, 0.3, 1) 180ms;
+      will-change: transform, opacity;
+    }
+
+    .sec3-text-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 340ms,
+                  transform 1s cubic-bezier(0.16, 1, 0.3, 1) 340ms;
+      will-change: transform, opacity;
+    }
+
+    .sec3-img-reveal {
+      opacity: 0;
+      transform: translateX(36px) scale(1.04);
+      transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1) 240ms,
+                  transform 1.15s cubic-bezier(0.16, 1, 0.3, 1) 240ms;
+      will-change: transform, opacity;
+    }
+
+    /* Estado activo cuando la sección entra en pantalla */
+    #about.is-visible .sec3-card-reveal,
+    #about.is-visible .sec3-title-reveal,
+    #about.is-visible .sec3-text-reveal,
+    #about.is-visible .sec3-img-reveal {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+
+    /* Respeta preferencia de movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+      .sec3-card-reveal,
+      .sec3-title-reveal,
+      .sec3-text-reveal,
+      .sec3-img-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-bg-primary text-ink-black font-body antialiased selection:bg-accent-green selection:text-ink-black overflow-x-hidden">
@@ -555,36 +610,36 @@
     </section>
 
     <!-- ==========================================
-         SECCIÓN 3: TRABAJAMOS DE LA MANO CON TU EQUIPO (Imagen completa sin recortes)
+         SECCIÓN 3: TRABAJAMOS DE LA MANO CON TU EQUIPO (Con animación Scroll)
          ========================================== -->
-    <section class="py-20 sm:py-24 bg-bg-primary border-b border-border-tech" id="about">
+    <section class="py-20 sm:py-24 bg-bg-primary border-b border-border-tech overflow-hidden" id="about">
       <div class="max-w-[1380px] mx-auto px-6 lg:px-10">
 
         <!-- Tarjeta Principal Editorial -->
-        <div class="relative bg-white rounded-[2rem] sm:rounded-[2.75rem] border border-border-tech shadow-[0_20px_60px_rgba(17,19,21,0.06)] overflow-hidden">
+        <div class="sec3-card-reveal relative bg-white rounded-[2rem] sm:rounded-[2.75rem] border border-border-tech shadow-[0_20px_60px_rgba(17,19,21,0.06)] overflow-hidden">
           <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
 
-            <!-- Columna Izquierda: Textos (5 columnas para dar más espacio a la foto) -->
+            <!-- Columna Izquierda: Textos -->
             <div class="relative z-20 lg:col-span-5 px-8 pt-12 pb-6 sm:px-12 sm:pt-14 lg:pl-14 lg:pr-4 lg:py-16">
-              <h2 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-ink-black leading-[1.08] tracking-tight mb-6">
+              <h2 class="sec3-title-reveal font-heading font-extrabold text-3xl sm:text-5xl lg:text-[46px] text-ink-black leading-[1.08] tracking-tight mb-6">
                 Trabajamos de la mano con tu equipo
               </h2>
-              <p class="font-body text-ink-black/85 text-base sm:text-xl lg:text-[22px] leading-[1.45] max-w-xl">
+              <p class="sec3-text-reveal font-body text-ink-black/85 text-base sm:text-lg lg:text-[18px] leading-[1.55] max-w-md">
                 de Marketing, Medios y Publicidad para diseñar y ejecutar estrategias que combinan audiencias, tecnología, datos y diferentes canales de comunicación, adaptándonos a los objetivos de tu campaña.
               </p>
             </div>
 
-            <!-- Columna Derecha: Fotografía completa (7 columnas + anclada a la derecha) -->
-            <div class="relative lg:col-span-7 h-[320px] sm:h-[420px] lg:h-[480px] w-full flex justify-end">
+            <!-- Columna Derecha: Fotografía completa -->
+            <div class="relative lg:col-span-7 h-[320px] sm:h-[420px] lg:h-[480px] w-full flex justify-end overflow-hidden">
               
-              <!-- Degradado blanco lateral para fundir la foto suavemente sin cortar a las personas -->
+              <!-- Degradado blanco lateral -->
               <div class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-40 bg-gradient-to-r from-white via-white/80 to-transparent z-10"></div>
 
-              <!-- Fotografía alineada a la derecha (object-right) para mostrar siempre a las 3 personas -->
+              <!-- Fotografía con entrada suave desde la derecha -->
               <img
                 src="/prueba/img/img-section3-colaboracion.jpg"
                 alt="Equipo trabajando en colaboración frente a una laptop"
-                class="w-full h-full object-cover object-right lg:object-[90%_center]"
+                class="sec3-img-reveal w-full h-full object-cover object-right lg:object-[90%_center]"
               />
             </div>
 
@@ -1159,6 +1214,25 @@
             break;
         }
       });
+    });
+    
+    // Animación al hacer scroll hacia la Sección 3
+    document.addEventListener("DOMContentLoaded", () => {
+      const section3 = document.getElementById("about");
+      if (!section3) return;
+
+      const observerSec3 = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            section3.classList.add("is-visible");
+            obs.unobserve(entry.target); // Se ejecuta una sola vez y mantiene el estado final
+          }
+        });
+      }, {
+        threshold: 0.2 // Se activa cuando el 20% de la sección entra en pantalla
+      });
+
+      observerSec3.observe(section3);
     });
   </script>
   
