@@ -216,6 +216,21 @@
       font-family: 'Inter', sans-serif;
       font-size: 0.95rem;
     }
+    
+    /* ==========================================
+       SECCIÓN 3: TARJETA COLABORACIÓN (Diseño Estático)
+       ========================================== */
+    .sec3-photo-mask {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 18%, black 42%, black 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.25) 18%, black 42%, black 100%);
+    }
+
+    @media (max-width: 1023px) {
+      .sec3-photo-mask {
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 100%);
+        mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 100%);
+      }
+    }
   </style>
 </head>
 <body class="bg-bg-primary text-ink-black font-body antialiased selection:bg-accent-green selection:text-ink-black overflow-x-hidden">
@@ -540,36 +555,37 @@
     </section>
 
     <!-- ==========================================
-         SECCIÓN 3: CÓMO TRABAJAMOS
+         SECCIÓN 3: TRABAJAMOS DE LA MANO CON TU EQUIPO (Estático sin arco)
          ========================================== -->
-    <section class="py-24 bg-bg-primary border-b border-border-tech" id="about">
+    <section class="py-20 sm:py-24 bg-bg-primary border-b border-border-tech" id="about">
       <div class="max-w-[1380px] mx-auto px-6 lg:px-10">
-        <div class="bg-surface-elevated border border-border-tech border-l-8 border-l-accent-green rounded-2xl p-8 sm:p-14 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-8">
-            <span class="text-xs uppercase font-heading font-bold text-slate-gray tracking-wider mb-2 block">03 · Metodología Colaborativa</span>
-            <p class="font-heading font-bold text-xl sm:text-2xl text-ink-black leading-relaxed">
-              “Trabajamos junto a tu equipo de <span class="highlight-editorial">Marketing, Medios y Publicidad</span> para diseñar y ejecutar estrategias que combinan audiencias, tecnología, datos y diferentes canales de comunicación, adaptándonos a los objetivos de tu campaña.”
-            </p>
-          </div>
-          <div class="lg:col-span-4 grid grid-cols-2 gap-3">
-            <div class="bg-bg-secondary p-4 rounded-xl border border-border-tech">
-              <span class="text-[10px] uppercase font-bold text-slate-gray">01</span>
-              <h5 class="font-heading font-bold text-sm text-ink-black mt-1">Audiencias</h5>
+
+        <!-- Tarjeta Principal Editorial -->
+        <div class="relative bg-white rounded-[2rem] sm:rounded-[2.75rem] border border-border-tech shadow-[0_20px_60px_rgba(17,19,21,0.06)] overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-center min-h-[420px] sm:min-h-[480px] lg:min-h-[520px]">
+
+            <!-- Columna Izquierda: Textos -->
+            <div class="relative z-20 lg:col-span-6 px-8 pt-12 pb-6 sm:px-12 sm:pt-14 lg:px-16 lg:py-16">
+              <h2 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-ink-black leading-[1.08] tracking-tight mb-6">
+                Trabajamos de la mano con tu equipo
+              </h2>
+              <p class="font-body text-ink-black/85 text-base sm:text-xl lg:text-[22px] leading-[1.45] max-w-xl">
+                de Marketing, Medios y Publicidad para diseñar y ejecutar estrategias que combinan audiencias, tecnología, datos y diferentes canales de comunicación, adaptándonos a los objetivos de tu campaña.
+              </p>
             </div>
-            <div class="bg-bg-secondary p-4 rounded-xl border border-border-tech">
-              <span class="text-[10px] uppercase font-bold text-slate-gray">02</span>
-              <h5 class="font-heading font-bold text-sm text-ink-black mt-1">Tecnología</h5>
+
+            <!-- Columna Derecha: Fotografía con desvanecimiento suave hacia la izquierda -->
+            <div class="relative lg:col-span-6 h-[320px] sm:h-[400px] lg:h-full lg:min-h-[520px] w-full">
+              <img
+                src="prueba/img/img-section3-colaboracion.jpg"
+                alt="Equipo trabajando en colaboración frente a una laptop"
+                class="sec3-photo-mask relative z-10 w-full h-full object-cover object-center lg:object-[center_top]"
+              />
             </div>
-            <div class="bg-bg-secondary p-4 rounded-xl border border-border-tech">
-              <span class="text-[10px] uppercase font-bold text-slate-gray">03</span>
-              <h5 class="font-heading font-bold text-sm text-ink-black mt-1">Data &amp; BI</h5>
-            </div>
-            <div class="bg-bg-secondary p-4 rounded-xl border border-border-tech">
-              <span class="text-[10px] uppercase font-bold text-slate-gray">04</span>
-              <h5 class="font-heading font-bold text-sm text-ink-black mt-1">Multicanal</h5>
-            </div>
+
           </div>
         </div>
+
       </div>
     </section>
 
