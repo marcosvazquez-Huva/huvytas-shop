@@ -286,7 +286,115 @@
         transition: none !important;
       }
     }
+    
+    /* ==========================================
+       SECCIÓN 4: CARRUSEL MÓVIL LIMPIO (Sin scrollbar visible)
+       ========================================== */
+    .sec4-carousel::-webkit-scrollbar {
+      display: none;
+    }
+    .sec4-carousel {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    
+    /* ==========================================
+       ANIMACIONES SECCIÓN 4: ENTRADA SUAVE Y PAUSADA AL HACER SCROLL
+       ========================================== */
+    .sec4-title-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+
+    .sec4-text-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 1.35s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--sec4-delay, 0ms);
+      will-change: transform, opacity;
+    }
+
+    /* Celulares en tarjetas 1 y 3 (suben suavemente desde abajo) */
+    .sec4-img-up {
+      opacity: 0;
+      transform: translateY(44px) scale(0.96);
+      transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--sec4-delay, 0ms) + 220ms);
+      will-change: transform, opacity;
+    }
+
+    /* Celular en tarjeta 2 (baja suavemente desde arriba) */
+    .sec4-img-down {
+      opacity: 0;
+      transform: translateY(-44px) scale(0.96);
+      transition: opacity 1.5s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--sec4-delay, 0ms) + 220ms);
+      will-change: transform, opacity;
+    }
+
+    /* Estado activo al entrar en pantalla */
+    #beneficios.is-visible .sec4-title-reveal,
+    #beneficios.is-visible .sec4-text-reveal,
+    #beneficios.is-visible .sec4-img-up,
+    #beneficios.is-visible .sec4-img-down {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Respeta preferencia de movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+      .sec4-title-reveal,
+      .sec4-text-reveal,
+      .sec4-img-up,
+      .sec4-img-down {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+    
+    /* ==========================================
+       HOVER SECCIÓN 4: ZOOM SUAVE EN TARJETA E IMAGEN
+       ========================================== */
+    .sec4-card-hover {
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.4s ease;
+      will-change: transform;
+    }
+
+    .sec4-card-hover:hover {
+      transform: translateY(-6px) scale(1.025);
+      box-shadow: 0 24px 54px rgba(17, 19, 21, 0.1);
+      border-color: rgba(136, 194, 78, 0.5); /* acento sutil Verde Pulso */
+    }
+
+    /* Zoom interno de la imagen del celular al pasar el cursor sobre la tarjeta */
+    .sec4-img-zoom {
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .sec4-card-hover:hover .sec4-img-zoom {
+      transform: scale(1.07);
+    }
+
+    /* Desactiva el zoom de hover si el usuario prefiere movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+      .sec4-card-hover:hover,
+      .sec4-card-hover:hover .sec4-img-zoom {
+        transform: none !important;
+      }
+    }
+    
   </style>
+  
 </head>
 <body class="bg-bg-primary text-ink-black font-body antialiased selection:bg-accent-green selection:text-ink-black overflow-x-hidden">
 
@@ -649,63 +757,115 @@
       </div>
     </section>
 
-    <!-- ==========================================
-         SECCIÓN 4: CÓMO BENEFICIAMOS (3 RECUADROS)
+   <!-- ==========================================
+         SECCIÓN 4: LO QUE HUVYTAS HACE POR TU MARCA (Scroll + Hover Zoom + Carrusel Móvil)
          ========================================== -->
-    <section class="py-24 bg-bg-secondary border-b border-border-tech">
+    <section class="py-20 sm:py-24 bg-bg-primary border-b border-border-tech overflow-hidden" id="beneficios">
       <div class="max-w-[1380px] mx-auto px-6 lg:px-10">
-        <div class="mb-14">
-          <span class="inline-flex items-center gap-2 bg-accent-hover text-ink-black font-heading font-bold text-xs uppercase px-3.5 py-1.5 rounded-full border border-accent-green/30 mb-4">
-            <span class="w-1.5 h-1.5 rounded-full bg-accent-green"></span> 04 · Ventajas Clave
-          </span>
-          <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-ink-black">
-            Cómo beneficiamos a <span class="highlight-editorial">nuestros clientes</span>
+
+        <!-- Título Principal -->
+        <div class="sec4-title-reveal text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[46px] text-ink-black tracking-tight leading-[1.15]">
+            Lo que <span class="text-accent-green">Huvytas</span> hace por tu marca
           </h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <!-- Recuadro 1 -->
-          <div class="bg-surface-elevated border border-border-tech rounded-2xl p-8 flex flex-col justify-between hover:border-accent-green transition-all shadow-sm">
-            <div>
-              <span class="bg-accent-green text-ink-black font-heading font-extrabold text-[11px] uppercase px-3 py-1 rounded-full inline-block mb-4">Beneficio 01</span>
-              <h3 class="font-heading font-bold text-xl text-ink-black mb-3">Audiencias Precisas</h3>
-              <p class="text-slate-gray text-sm leading-relaxed mb-6">Activación de segmentos específicos con alta intención de compra, evitando el desperdicio publicitario.</p>
-            </div>
-            <div class="bg-ink-black text-white p-4 rounded-xl text-xs">
-              <div class="text-accent-green font-bold text-base mb-1">94.8% Match</div>
-              <span class="text-gray-400">Perfilamiento en tiempo real</span>
-            </div>
-          </div>
-
-          <!-- Recuadro 2 -->
-          <div class="bg-surface-elevated border border-border-tech rounded-2xl p-8 flex flex-col justify-between hover:border-accent-green transition-all shadow-sm">
-            <div>
-              <span class="bg-accent-green text-ink-black font-heading font-extrabold text-[11px] uppercase px-3 py-1 rounded-full inline-block mb-4">Beneficio 02</span>
-              <h3 class="font-heading font-bold text-xl text-ink-black mb-3">Un Solo Partner</h3>
-              <p class="text-slate-gray text-sm leading-relaxed mb-6">Integración completa: Mobile, RCS, Push, MarTech y AdTech unificados sin fricciones operativas.</p>
-            </div>
-            <div class="bg-ink-black text-white p-4 rounded-xl text-xs">
-              <div class="text-accent-green font-bold text-base mb-1">-35% Tiempo</div>
-              <span class="text-gray-400">Eficiencia en despliegue de campaña</span>
-            </div>
-          </div>
-
-          <!-- Recuadro 3 -->
-          <div class="bg-surface-elevated border border-border-tech rounded-2xl p-8 flex flex-col justify-between hover:border-accent-green transition-all shadow-sm">
-            <div>
-              <span class="bg-accent-green text-ink-black font-heading font-extrabold text-[11px] uppercase px-3 py-1 rounded-full inline-block mb-4">Beneficio 03</span>
-              <h3 class="font-heading font-bold text-xl text-ink-black mb-3">Resultados Medibles</h3>
-              <p class="text-slate-gray text-sm leading-relaxed mb-6">Reportes ejecutivos transparentes con atribución precisa enfocada en ROI, conversión y ventas.</p>
-            </div>
-            <div class="bg-ink-black text-white p-4 rounded-xl text-xs">
-              <div class="text-accent-green font-bold text-base mb-1">+3.4x Conversión</div>
-              <span class="text-gray-400">Atribución multicanal verificada</span>
-            </div>
+          <!-- Indicación visual solo en móvil -->
+          <div class="flex md:hidden items-center justify-center gap-2 mt-4 text-xs font-heading font-semibold uppercase tracking-wider text-slate-gray">
+            <span>Desliza para explorar</span>
+            <span class="text-accent-green text-sm leading-none">→</span>
           </div>
         </div>
+
+        <!-- Contenedor: Carrusel horizontal en móvil | Grid de 3 columnas en tablet/escritorio -->
+        <div 
+          id="sec4Carousel"
+          class="sec4-carousel flex md:grid md:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth -mx-6 px-6 md:mx-0 md:px-0 pb-4 md:pb-0"
+        >
+
+          <!-- TARJETA 1: Texto arriba + Celular abajo -->
+          <article 
+            class="sec4-card-hover snap-center shrink-0 w-[84%] sm:w-[70%] md:w-auto bg-white rounded-[2rem] border border-border-tech shadow-[0_14px_40px_rgba(17,19,21,0.05)] flex flex-col justify-between overflow-hidden"
+            style="--sec4-delay: 200ms;"
+          >
+            <div class="sec4-text-reveal p-7 sm:p-8 lg:p-9 pb-4">
+              <h3 class="font-heading font-extrabold text-2xl lg:text-[26px] text-ink-black leading-[1.2] tracking-tight mb-3.5">
+                Conectamos tu marca con más personas
+              </h3>
+              <p class="font-body text-ink-black/80 text-sm sm:text-[15.5px] leading-[1.55]">
+                Llevamos tu mensaje a las personas con más posibilidades de interesarse en tu marca, a través de canales digitales, publicidad móvil y medios de alto alcance.
+              </p>
+            </div>
+            <div class="mt-auto px-4 pt-2 flex justify-center items-end">
+              <div class="sec4-img-up w-full flex justify-center">
+                <img 
+                  src="/prueba/img/phone-1-section4.png" 
+                  alt="Conectamos tu marca con más personas" 
+                  class="sec4-img-zoom w-full max-w-[300px] lg:max-w-[330px] h-auto object-contain block origin-bottom"
+                />
+              </div>
+            </div>
+          </article>
+
+          <!-- TARJETA 2: Celular arriba + Texto abajo -->
+          <article 
+            class="sec4-card-hover snap-center shrink-0 w-[84%] sm:w-[70%] md:w-auto bg-white rounded-[2rem] border border-border-tech shadow-[0_14px_40px_rgba(17,19,21,0.05)] flex flex-col justify-between overflow-hidden"
+            style="--sec4-delay: 480ms;"
+          >
+            <div class="px-4 pb-2 flex justify-center items-start">
+              <div class="sec4-img-down w-full flex justify-center">
+                <img 
+                  src="/prueba/img/phone-2-section4.png" 
+                  alt="Optimizamos tus campañas" 
+                  class="sec4-img-zoom w-full max-w-[300px] lg:max-w-[330px] h-auto object-contain block origin-top"
+                />
+              </div>
+            </div>
+            <div class="sec4-text-reveal p-7 sm:p-8 lg:p-9 pt-4 mt-auto">
+              <h3 class="font-heading font-extrabold text-2xl lg:text-[26px] text-ink-black leading-[1.2] tracking-tight mb-3.5">
+                Optimizamos tus campañas
+              </h3>
+              <p class="font-body text-ink-black/80 text-sm sm:text-[15.5px] leading-[1.55]">
+                Medimos el rendimiento de tus campañas y usamos los datos para identificar qué funciona, detectar oportunidades y ajustar la estrategia.
+              </p>
+            </div>
+          </article>
+
+          <!-- TARJETA 3: Texto arriba + Celular abajo -->
+          <article 
+            class="sec4-card-hover snap-center shrink-0 w-[84%] sm:w-[70%] md:w-auto bg-white rounded-[2rem] border border-border-tech shadow-[0_14px_40px_rgba(17,19,21,0.05)] flex flex-col justify-between overflow-hidden"
+            style="--sec4-delay: 760ms;"
+          >
+            <div class="sec4-text-reveal p-7 sm:p-8 lg:p-9 pb-4">
+              <h3 class="font-heading font-extrabold text-2xl lg:text-[26px] text-ink-black leading-[1.2] tracking-tight mb-3.5">
+                Impulsamos tus resultados
+              </h3>
+              <p class="font-body text-ink-black/80 text-sm sm:text-[15.5px] leading-[1.55]">
+                Combinamos estrategia, creatividad, tecnología y medios para que tus campañas generen nuevas oportunidades de venta y ayuden a crecer a tu negocio.
+              </p>
+            </div>
+            <div class="mt-auto px-4 pt-2 flex justify-center items-end">
+              <div class="sec4-img-up w-full flex justify-center">
+                <img 
+                  src="/prueba/img/phone-3-section4.png" 
+                  alt="Impulsamos tus resultados" 
+                  class="sec4-img-zoom w-full max-w-[300px] lg:max-w-[330px] h-auto object-contain block origin-bottom"
+                />
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Puntos indicadores (Dots) solo visibles en móvil -->
+        <div class="flex md:hidden items-center justify-center gap-2 mt-5" id="sec4Dots" aria-label="Indicadores de tarjetas">
+          <button type="button" data-index="0" aria-label="Ver tarjeta 1" class="sec4-dot h-2 w-6 rounded-full bg-accent-green transition-all duration-300"></button>
+          <button type="button" data-index="1" aria-label="Ver tarjeta 2" class="sec4-dot h-2 w-2 rounded-full bg-border-tech transition-all duration-300"></button>
+          <button type="button" data-index="2" aria-label="Ver tarjeta 3" class="sec4-dot h-2 w-2 rounded-full bg-border-tech transition-all duration-300"></button>
+        </div>
+
       </div>
     </section>
-
+    
+    
     <!-- ==========================================
          SECCIÓN 5: CTA 1 - CANALES
          ========================================== -->
@@ -1039,6 +1199,7 @@
         updatePlayStateUI();
       }
 
+      
       // 2. Observer de Proximidad (300px antes): descarga metadatos sin descargar todo el archivo
       const preloadObserver = new IntersectionObserver((entries, obs) => {
         entries.forEach(entry => {
@@ -1234,6 +1395,62 @@
 
       observerSec3.observe(section3);
     });
+    
+    // Sincronización de indicadores (dots) del carrusel en Sección 4 (Móvil)
+    document.addEventListener("DOMContentLoaded", () => {
+      const carousel = document.getElementById("sec4Carousel");
+      const dots = document.querySelectorAll("#sec4Dots .sec4-dot");
+      if (!carousel || dots.length === 0) return;
+
+      const cards = carousel.querySelectorAll("article");
+
+      // Actualizar dot activo al deslizar
+      carousel.addEventListener("scroll", () => {
+        const scrollLeft = carousel.scrollLeft;
+        const cardWidth = cards[0].offsetWidth + 20; // ancho de tarjeta + gap
+        const activeIndex = Math.min(cards.length - 1, Math.max(0, Math.round(scrollLeft / cardWidth)));
+
+        dots.forEach((dot, idx) => {
+          if (idx === activeIndex) {
+            dot.classList.remove("w-2", "bg-border-tech");
+            dot.classList.add("w-6", "bg-accent-green");
+          } else {
+            dot.classList.remove("w-6", "bg-accent-green");
+            dot.classList.add("w-2", "bg-border-tech");
+          }
+        });
+      }, { passive: true });
+
+      // Permitir tocar cualquier dot para ir directo a esa tarjeta
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const idx = parseInt(dot.getAttribute("data-index"), 10);
+          if (cards[idx]) {
+            cards[idx].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          }
+        });
+      });
+    });
+    
+    // Animación al hacer scroll hacia la Sección 4
+    document.addEventListener("DOMContentLoaded", () => {
+      const section4 = document.getElementById("beneficios");
+      if (!section4) return;
+
+      const observerSec4 = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            section4.classList.add("is-visible");
+            obs.unobserve(entry.target); // Se ejecuta una sola vez y mantiene el estado final
+          }
+        });
+      }, {
+        threshold: 0.15 // Se activa cuando el 15% de la sección es visible
+      });
+
+      observerSec4.observe(section4);
+    });
+    
   </script>
   
 </body>
