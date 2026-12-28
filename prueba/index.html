@@ -41,37 +41,6 @@
   </script>
 
   <style>
-    /* Animación del carrusel de partners */
-    @keyframes scrollLogos {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .animate-marquee {
-      display: flex;
-      width: max-content;
-      animation: scrollLogos 28s linear infinite;
-    }
-    .animate-marquee:hover {
-      animation-play-state: paused;
-    }
-
-    /* Resalte editorial */
-    .highlight-editorial {
-      position: relative;
-      display: inline-block;
-      z-index: 1;
-    }
-    .highlight-editorial::after {
-      content: "";
-      position: absolute;
-      left: -2px;
-      right: -2px;
-      bottom: 2px;
-      height: 32%;
-      background-color: #88C24E;
-      z-index: -1;
-    }
-    
     /* ==========================================
        ANIMACIONES SECCIÓN 1: ENTRADA SCROLL Y FLOTACIÓN CONTINUA (RITMO PAUSADO)
        ========================================== */
@@ -1011,42 +980,7 @@
     </section>
 
 
-    <!-- ==========================================
-         SECCIÓN 6: CARRUSEL DE PARTNERS (10 Logos)
-         ========================================== -->
-    <section class="py-16 bg-bg-secondary border-b border-border-tech overflow-hidden">
-      <div class="max-w-[1380px] mx-auto px-6 lg:px-10 mb-8 flex justify-between items-center">
-        <h2 class="font-heading font-extrabold text-lg text-ink-black">Nuestros Partners</h2>
-        <span class="text-xs text-slate-gray">Ecosistema verificado</span>
-      </div>
-
-      <div class="w-full overflow-hidden">
-        <div class="animate-marquee gap-6">
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 01</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 02</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 03</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 04</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 05</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 06</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 07</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 08</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 09</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 10</div>
-          
-          <!-- Duplicado para loop continuo -->
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 01</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 02</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 03</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 04</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 05</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 06</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 07</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 08</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 09</div>
-          <div class="w-48 h-20 bg-surface-elevated border border-border-tech rounded-xl flex items-center justify-center font-heading font-extrabold text-sm text-slate-gray"><span class="w-2.5 h-2.5 bg-accent-green rounded-sm mr-2"></span> PARTNER 10</div>
-        </div>
-      </div>
-    </section>
+   
 
     <!-- ==========================================
          SECCIÓN 7: CTA 2 - MEET & MEDIA KIT
