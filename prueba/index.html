@@ -982,32 +982,61 @@
 
    
 
-    <!-- ==========================================
-         SECCIÓN 7: CTA 2 - MEET & MEDIA KIT
+<!-- ==========================================
+         ÚLTIMA SECCIÓN: CTA FINAL EN ESTILO TARJETA (Igual que Sección 3)
          ========================================== -->
-    <section class="py-24 bg-bg-primary" id="contacto">
+    <section class="py-20 sm:py-24 bg-bg-primary overflow-hidden" id="cta-final">
       <div class="max-w-[1380px] mx-auto px-6 lg:px-10">
-        <div class="bg-ink-black text-white rounded-3xl p-8 sm:p-14 border border-gray-800 flex flex-col lg:flex-row items-center justify-between gap-10 shadow-xl">
-          <div class="max-w-2xl">
-            <span class="text-accent-green text-xs font-bold uppercase tracking-wider block mb-3">07 · Media Kit &amp; Sesión Ejecutiva</span>
-            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl leading-tight mb-4">
-              No se trata solo de comprar medios. Se trata de encontrar la forma correcta de conectar cada marca con las personas que quiere alcanzar.
-            </h2>
-            <p class="text-gray-300 text-sm sm:text-base">
-              Agenda una sesión ejecutiva vía Google Meet para presentarte nuestro Media Kit completo adaptado a tus metas.
-            </p>
+
+        <!-- Tarjeta Principal Dark Editorial -->
+        <div class="relative bg-[#0B0D0F] rounded-[2rem] sm:rounded-[2.75rem] border border-border-tech shadow-[0_20px_60px_rgba(17,19,21,0.12)] overflow-hidden min-h-[440px] sm:min-h-[480px] lg:min-h-[520px] flex items-center">
+          
+          <!-- Imagen de fondo dentro de la tarjeta -->
+          <img 
+            src="/prueba/img/img_section6_cta.jpg" 
+            alt="Estrategia y soluciones publicitarias Huvytas" 
+            class="absolute inset-0 w-full h-full object-cover object-[78%_center] sm:object-right select-none pointer-events-none"
+          />
+
+          <!-- Degradado oscuro lateral para garantizar legibilidad perfecta sobre los textos -->
+          <div 
+            class="absolute inset-0 bg-gradient-to-r from-[#0B0D0F]/95 via-[#0B0D0F]/80 to-[#0B0D0F]/20 lg:via-[#0B0D0F]/55 lg:to-transparent pointer-events-none"
+            aria-hidden="true"
+          ></div>
+
+          <!-- Contenido Editorial + Botón CTA -->
+          <div class="relative z-10 w-full px-8 py-12 sm:px-12 sm:py-14 lg:px-16 lg:py-16">
+            <div class="max-w-xl lg:max-w-2xl">
+              
+              <!-- Titular Principal -->
+              <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[44px] text-white leading-[1.15] tracking-tight mb-4">
+                No se trata solo de comprar medios.
+              </h2>
+
+              <!-- Subtítulo con acento en Verde Pulso (#88C24E) -->
+              <p class="font-body text-white/95 text-lg sm:text-2xl lg:text-[26px] leading-[1.35] font-normal mb-7">
+                Se trata de encontrar la forma correcta de <span class="font-heading font-bold text-accent-green">conectar cada marca</span> con las personas que quiere alcanzar.
+              </p>
+
+              <!-- Línea divisoria verde -->
+              <div class="w-16 h-1 bg-accent-green rounded-full mb-8" aria-hidden="true"></div>
+
+              <!-- Botón CTA -->
+              <a 
+                href="/prueba/channels/index.html" 
+                class="btn-huvytas on-dark inline-flex items-center gap-3 px-7 sm:px-8 py-4 text-sm sm:text-base shadow-lg"
+              >
+                <span>Conoce nuestros canales y soluciones</span>
+                <span class="arrow-icon transition-transform duration-300 font-bold text-lg leading-none">→</span>
+              </a>
+
+            </div>
           </div>
-          <div class="flex-shrink-0 text-left lg:text-right w-full lg:w-auto">
-            <button onclick="openModal()" class="btn-huvytas on-dark px-8 py-3.5 text-sm sm:text-base inline-flex items-center gap-3">
-              <span>Conoce nuestros canales y soluciones</span>
-              <span class="arrow-icon transition-transform font-bold text-lg">→</span>
-            </button>
-            <span class="block text-gray-400 text-xs mt-3">⚡ Agendamiento directo por Google Meet</span>
-          </div>
+
         </div>
+
       </div>
     </section>
-  </main>
 
   <!-- INYECCIÓN DEL FOOTER MODULAR -->
   <div id="footer-container"></div>
